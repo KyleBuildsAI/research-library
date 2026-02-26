@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06060c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Research Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep: #06060c;
+    --bg-main: #0c0c16;
+    --bg-card: #121220;
+    --bg-card-hover: #1a1a2e;
+    --bg-input: #0e0e1a;
+    --bg-overlay: rgba(6, 6, 12, 0.92);
+    --border: #1e1e36;
+    --border-focus: #6366f1;
+    --accent: #6366f1;
+    --accent-glow: rgba(99, 102, 241, 0.15);
+    --accent-light: #818cf8;
+    --cyan: #22d3ee;
+    --cyan-glow: rgba(34, 211, 238, 0.1);
+    --green: #22c55e;
+    --green-glow: rgba(34, 197, 94, 0.12);
+    --amber: #f59e0b;
+    --amber-glow: rgba(245, 158, 11, 0.12);
+    --red: #ef4444;
+    --text-primary: #e8eaf6;
+    --text-secondary: #9499c3;
+    --text-muted: #5c6094;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: var(--safe-bottom);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── Header ─── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .header-title .icon { font-size: 22px; }
+
+  .sync-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green-glow);
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+
+  .sync-indicator.syncing {
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber-glow);
+    animation: pulse 1s infinite;
+  }
+
+  .sync-indicator.error {
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ─── Progress ─── */
+  .global-progress {
+    flex: 1;
+    min-width: 160px;
+    max-width: 360px;
+  }
+
+  .progress-bar-outer {
+    height: 6px;
+    background: var(--bg-card);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--cyan));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ─── Search ─── */
+  .search-wrap {
+    position: relative;
+    min-width: 200px;
+    flex-shrink: 0;
+  }
+
+  .search-wrap .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 12px 9px 36px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .search-input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  /* ─── Filter chips ─── */
+  .filters {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chip:hover { border-color: var(--accent); color: var(--text-primary); }
+  .chip.active { border-color: var(--accent); background: var(--accent-glow); color: var(--accent-light); }
+
+  .chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .chip-dot.all { background: var(--accent); }
+  .chip-dot.reviewed { background: var(--green); }
+  .chip-dot.pending { background: var(--cyan); }
+  .chip-dot.unprocessed { background: var(--amber); }
+
+  /* ─── Main ─── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ─── Category ─── */
+  .category { margin-bottom: 28px; }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    padding: 6px 0;
+  }
+
+  .cat-header:hover .cat-name { color: var(--accent-light); }
+  .cat-icon { font-size: 20px; }
+
+  .cat-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: var(--transition);
+  }
+
+  .cat-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1px 9px;
+    border-radius: 10px;
+  }
+
+  .cat-progress {
+    flex: 1;
+    max-width: 100px;
+    margin-left: auto;
+  }
+
+  .cat-progress .progress-bar-outer { height: 3px; }
+
+  .chevron {
+    color: var(--text-muted);
+    transition: transform var(--transition);
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .category.collapsed .chevron { transform: rotate(-90deg); }
+  .category.collapsed .link-grid { display: none; }
+
+  /* ─── Link grid ─── */
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+  }
+
+  /* ─── Link card ─── */
+  .link-card {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .link-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: var(--bg-card-hover);
+  }
+
+  .link-card:hover::before { opacity: 1; }
+  .link-card.reviewed { opacity: 0.5; }
+  .link-card.reviewed::before { background: var(--green); opacity: 1; }
+  .link-card.unprocessed::before { background: var(--amber); opacity: 1; }
+  .link-card.has-note::after {
+    content: '📝';
+    position: absolute;
+    top: 8px; right: 10px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+  .link-card.hidden { display: none; }
+
+  /* ─── Checkbox ─── */
+  .cb-wrap {
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .cb-wrap input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+  .cb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cb svg {
+    width: 14px; height: 14px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: var(--transition);
+    color: white;
+  }
+
+  .cb-wrap input:checked + .cb {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 12px var(--green-glow);
+  }
+
+  .cb-wrap input:checked + .cb svg { opacity: 1; transform: scale(1); }
+  .cb:hover { border-color: var(--accent); }
+
+  /* ─── Card body ─── */
+  .card-body { flex: 1; min-width: 0; }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+
+  .card-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .card-title a:hover { color: var(--accent-light); }
+
+  .card-summary {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .card-domain {
+    font-size: 11px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+  }
+
+  .badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .badge.processed { color: var(--green); background: var(--green-glow); }
+  .badge.unprocessed { color: var(--amber); background: var(--amber-glow); }
+
+  .note-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .note-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+  /* ─── Note area ─── */
+  .note-area {
+    margin-top: 10px;
+    display: none;
+  }
+
+  .note-area.open { display: block; }
+
+  .note-textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .note-textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .note-textarea::placeholder { color: var(--text-muted); }
+
+  .note-saved {
+    font-size: 10px;
+    color: var(--green);
+    margin-top: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .note-saved.show { opacity: 1; }
+
+  /* ─── Toast ─── */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: toastIn 0.3s forwards, toastOut 0.3s 2.5s forwards;
+  }
+
+  @keyframes toastIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
+
+  /* ─── Loading skeleton ─── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius);
+    height: 80px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ─── Footer ─── */
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── Empty ─── */
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+  }
+  .empty .e-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+
+  /* ─── Mobile ─── */
+  @media (max-width: 640px) {
+    .header { padding: 12px 16px; }
+    .header-inner { gap: 10px; }
+    .header-title { font-size: 16px; }
+    .global-progress { min-width: 100%; order: 3; }
+    .search-wrap { flex: 1; min-width: 0; order: 2; }
+    .link-grid { grid-template-columns: 1fr; gap: 8px; }
+    .main { padding: 14px; }
+    .filters { padding: 0 14px; }
+    .link-card { padding: 12px; }
+    .cat-name { font-size: 15px; }
+  }
+
+  .category.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-title">
+      <span class="icon">🔬</span>
+      <span>Research Library</span>
+      <span class="sync-indicator" id="syncDot" title="Synced"></span>
+    </div>
+    <div class="global-progress" id="globalProgress">
+      <div class="progress-bar-outer">
+        <div class="progress-bar-fill" id="globalFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label">
+        <span id="progressText">Loading...</span>
+        <span id="progressPct"></span>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search links..." autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="main" id="main"></div>
+<div class="footer" id="footer"></div>
+<div class="toast-container" id="toasts"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   Research Library — Kyle Coleman
+   Managed by OpenClaw Info & Research Agent
+   ═══════════════════════════════════════════════ */
+
+// ─── State ───
+let DATA = null;
+let STATE = { reviewed: [], notes: {} };
+let filter = 'all';
+let query = '';
+let dirty = false;
+let saveTimer = null;
+
+const $ = (s, p) => (p || document).querySelector(s);
+const $$ = (s, p) => [...(p || document).querySelectorAll(s)];
+const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+// ─── Init ───
+async function init() {
+  showLoading();
+  await loadData();
+  await loadState();
+  render();
+  bindSearch();
+}
+
+// ─── Data loading ───
+async function loadData() {
+  try {
+    const r = await fetch('/data.json?t=' + Date.now());
+    DATA = await r.json();
+  } catch (e) {
+    toast('⚠️ Failed to load link data');
+    DATA = { categories: [], lastUpdated: null };
+  }
+}
+
+async function loadState() {
+  try {
+    const r = await fetch('/api/get-state');
+    if (r.ok) {
+      const s = await r.json();
+      STATE = {
+        reviewed: s.reviewed || [],
+        notes: s.notes || {},
+        lastSynced: s.lastSynced || null
+      };
+    }
+  } catch (e) {
+    // Fall back to localStorage
+    try {
+      const local = JSON.parse(localStorage.getItem('rl_state') || '{}');
+      STATE = { reviewed: local.reviewed || [], notes: local.notes || {} };
+    } catch (_) {}
+    toast('📴 Using local state (API unreachable)');
+  }
+}
+
+// ─── Save state (debounced) ───
+function queueSave() {
+  dirty = true;
+  localStorage.setItem('rl_state', JSON.stringify(STATE));
+  setSyncStatus('syncing');
+
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 2000);
+}
+
+async function saveState() {
+  if (!dirty) return;
+  try {
+    const r = await fetch('/api/save-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(STATE)
+    });
+    if (r.ok) {
+      dirty = false;
+      setSyncStatus('ok');
+    } else {
+      setSyncStatus('error');
+      toast('⚠️ Sync failed — changes saved locally');
+    }
+  } catch (e) {
+    setSyncStatus('error');
+    toast('⚠️ Sync failed — changes saved locally');
+  }
+}
+
+function setSyncStatus(s) {
+  const dot = $('#syncDot');
+  dot.className = 'sync-indicator' + (s === 'syncing' ? ' syncing' : s === 'error' ? ' error' : '');
+  dot.title = s === 'syncing' ? 'Syncing...' : s === 'error' ? 'Sync error' : 'Synced';
+}
+
+// ─── Render ───
+function render() {
+  renderFilters();
+  renderCategories();
+  updateProgress();
+  renderFooter();
+}
+
+function showLoading() {
+  $('#main').innerHTML = Array(6).fill('<div class="skeleton" style="margin-bottom:10px"></div>').join('');
+}
+
+function renderFilters() {
+  const all = allLinks();
+  const reviewed = all.filter(l => STATE.reviewed.includes(l.id)).length;
+  const pending = all.filter(l => l.status === 'processed' && !STATE.reviewed.includes(l.id)).length;
+  const unprocessed = all.filter(l => l.status === 'unprocessed').length;
+
+  const chips = [
+    { k: 'all', label: `All ${all.length}`, dot: 'all' },
+    { k: 'reviewed', label: `Reviewed ${reviewed}`, dot: 'reviewed' },
+    { k: 'pending', label: `Pending ${pending}`, dot: 'pending' },
+    { k: 'unprocessed', label: `Unprocessed ${unprocessed}`, dot: 'unprocessed' },
+  ];
+
+  $('#filters').innerHTML = chips.map(c =>
+    `<div class="chip ${c.k === filter ? 'active' : ''}" data-f="${c.k}">
+      <span class="chip-dot ${c.dot}"></span>${c.label}
+    </div>`
+  ).join('');
+
+  $$('.chip').forEach(el => el.onclick = () => {
+    filter = el.dataset.f;
+    $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.f === filter));
+    applyFilters();
+  });
+}
+
+function renderCategories() {
+  if (!DATA.categories.length) {
+    $('#main').innerHTML = '<div class="empty"><span class="e-icon">📭</span><p>No links yet</p></div>';
+    return;
+  }
+
+  $('#main').innerHTML = DATA.categories.map(cat => `
+    <div class="category" data-cat="${cat.id}">
+      <div class="cat-header" data-cat="${cat.id}">
+        <span class="cat-icon">${cat.icon}</span>
+        <span class="cat-name">${esc(cat.name)}</span>
+        <span class="cat-count" id="cnt-${cat.id}">${cat.links.length}</span>
+        <div class="cat-progress">
+          <div class="progress-bar-outer">
+            <div class="progress-bar-fill" id="cfill-${cat.id}" style="width:0%"></div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="link-grid">${cat.links.map(cardHTML).join('')}</div>
+    </div>
+  `).join('');
+
+  // Bind category toggle
+  $$('.cat-header').forEach(h => h.onclick = () => {
+    h.closest('.category').classList.toggle('collapsed');
+  });
+
+  // Bind checkboxes
+  $$('.cb-wrap input').forEach(cb => cb.onchange = () => toggleReview(cb.dataset.id, cb.checked));
+
+  // Bind note buttons
+  $$('.note-btn').forEach(btn => btn.onclick = (e) => {
+    e.stopPropagation();
+    toggleNote(btn.dataset.id);
+  });
+
+  // Bind note textareas
+  $$('.note-textarea').forEach(ta => {
+    ta.oninput = () => updateNote(ta.dataset.id, ta.value);
+    ta.onblur = () => updateNote(ta.dataset.id, ta.value);
+  });
+
+  applyFilters();
+}
+
+function cardHTML(link) {
+  const rev = STATE.reviewed.includes(link.id);
+  const note = STATE.notes[link.id] || '';
+  const hasNote = note.length > 0;
+  let domain = '';
+  try { domain = new URL(link.url).hostname.replace('www.', ''); } catch (_) {}
+
+  const cls = [
+    'link-card',
+    rev ? 'reviewed' : '',
+    link.status === 'unprocessed' ? 'unprocessed' : '',
+    hasNote ? 'has-note' : ''
+  ].filter(Boolean).join(' ');
+
+  return `
+    <div class="${cls}" data-id="${link.id}" data-status="${link.status}">
+      <label class="cb-wrap">
+        <input type="checkbox" data-id="${link.id}" ${rev ? 'checked' : ''}>
+        <span class="cb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </label>
+      <div class="card-body">
+        <div class="card-title"><a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.title)}</a></div>
+        ${link.summary
+          ? `<div class="card-summary">${esc(link.summary)}</div>`
+          : '<div class="card-summary" style="color:var(--amber);font-style:italic">Awaiting summary...</div>'}
+        <div class="card-meta">
+          <span class="card-domain">${esc(domain)}</span>
+          <span class="badge ${link.status}">${link.status}</span>
+          <button class="note-btn" data-id="${link.id}">${hasNote ? '📝 Edit note' : '＋ Note'}</button>
+        </div>
+        <div class="note-area" id="note-${link.id}">
+          <textarea class="note-textarea" data-id="${link.id}" placeholder="Add your notes...">${esc(note)}</textarea>
+          <div class="note-saved" id="ns-${link.id}">✓ Saved</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─── Interactions ───
+function toggleReview(id, checked) {
+  if (checked && !STATE.reviewed.includes(id)) {
+    STATE.reviewed.push(id);
+  } else if (!checked) {
+    STATE.reviewed = STATE.reviewed.filter(r => r !== id);
+  }
+
+  const card = $(`.link-card[data-id="${id}"]`);
+  if (card) card.classList.toggle('reviewed', checked);
+
+  updateProgress();
+  renderFilters();
+  applyFilters();
+  queueSave();
+}
+
+function toggleNote(id) {
+  const area = $(`#note-${id}`);
+  if (!area) return;
+  const open = area.classList.toggle('open');
+  if (open) {
+    const ta = $('textarea', area);
+    if (ta) setTimeout(() => ta.focus(), 50);
+  }
+}
+
+let noteTimers = {};
+function updateNote(id, text) {
+  STATE.notes[id] = text.trim();
+  if (!STATE.notes[id]) delete STATE.notes[id];
+
+  const card = $(`.link-card[data-id="${id}"]`);
+  if (card) card.classList.toggle('has-note', !!STATE.notes[id]);
+
+  // Show saved indicator
+  clearTimeout(noteTimers[id]);
+  noteTimers[id] = setTimeout(() => {
+    const ns = $(`#ns-${id}`);
+    if (ns) { ns.classList.add('show'); setTimeout(() => ns.classList.remove('show'), 1500); }
+  }, 300);
+
+  queueSave();
+}
+
+// ─── Filters ───
+function bindSearch() {
+  const input = $('#searchInput');
+  input.addEventListener('input', () => { query = input.value.toLowerCase().trim(); applyFilters(); });
+}
+
+function applyFilters() {
+  $$('.link-card').forEach(card => {
+    const id = card.dataset.id;
+    const status = card.dataset.status;
+    const rev = STATE.reviewed.includes(id);
+    const text = (card.textContent || '').toLowerCase();
+
+    let show = true;
+    if (filter === 'reviewed' && !rev) show = false;
+    if (filter === 'pending' && (rev || status === 'unprocessed')) show = false;
+    if (filter === 'unprocessed' && status !== 'unprocessed') show = false;
+    if (query && !text.includes(query)) show = false;
+
+    card.classList.toggle('hidden', !show);
+  });
+
+  $$('.category').forEach(cat => {
+    const vis = $$('.link-card:not(.hidden)', cat).length;
+    cat.classList.toggle('hidden', vis === 0);
+    const cnt = $('.cat-count', cat);
+    if (cnt) cnt.textContent = vis;
+  });
+}
+
+// ─── Progress ───
+function updateProgress() {
+  const all = allLinks();
+  const total = all.length;
+  const rev = all.filter(l => STATE.reviewed.includes(l.id)).length;
+  const pct = total ? Math.round((rev / total) * 100) : 0;
+
+  $('#globalFill').style.width = pct + '%';
+  $('#progressText').textContent = `${rev} / ${total} reviewed`;
+  $('#progressPct').textContent = pct + '%';
+
+  DATA.categories.forEach(cat => {
+    const t = cat.links.length;
+    const r = cat.links.filter(l => STATE.reviewed.includes(l.id)).length;
+    const p = t ? Math.round((r / t) * 100) : 0;
+    const el = $(`#cfill-${cat.id}`);
+    if (el) el.style.width = p + '%';
+  });
+}
+
+// ─── Footer ───
+function renderFooter() {
+  const d = DATA.lastUpdated ? new Date(DATA.lastUpdated) : null;
+  const ts = d ? d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Unknown';
+  $('#footer').textContent = `Last updated: ${ts} · Managed by OpenClaw Research Agent`;
+}
+
+// ─── Helpers ───
+function allLinks() { return DATA ? DATA.categories.flatMap(c => c.links) : []; }
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ─── Expose for OpenClaw canvas eval ───
+window.getState = () => JSON.stringify(STATE);
+
+// ─── Go ───
+init();
+</script>
+</body>
+</html>
