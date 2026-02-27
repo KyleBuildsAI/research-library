@@ -325,12 +325,45 @@
   .link-card.reviewed { opacity: 0.5; }
   .link-card.reviewed::before { background: var(--green); opacity: 1; }
   .link-card.unprocessed::before { background: var(--amber); opacity: 1; }
-  .link-card.has-note::after {
-    content: '📝';
+  /* ─── Note tooltip ─── */
+  .note-indicator {
     position: absolute;
     top: 8px; right: 10px;
     font-size: 12px;
     opacity: 0.6;
+    cursor: pointer;
+    z-index: 2;
+    transition: var(--transition);
+    display: none;
+  }
+
+  .link-card.has-note .note-indicator { display: block; }
+  .note-indicator:hover { opacity: 1; transform: scale(1.15); }
+
+  .note-tooltip {
+    display: none;
+    position: absolute;
+    top: 28px; right: 0;
+    width: 240px;
+    max-width: 70vw;
+    padding: 10px 12px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .note-indicator:hover .note-tooltip { display: block; }
+
+  @media (max-width: 640px) {
+    .note-tooltip { width: 200px; right: -4px; }
   }
   .link-card.hidden { display: none; }
 
@@ -787,6 +820,7 @@ function cardHTML(link) {
 
   return `
     <div class="${cls}" data-id="${link.id}" data-status="${link.status}">
+      <span class="note-indicator" id="ni-${link.id}">📝<span class="note-tooltip">${hasNote ? esc(note) : ''}</span></span>
       <label class="cb-wrap">
         <input type="checkbox" data-id="${link.id}" ${rev ? 'checked' : ''}>
         <span class="cb">
@@ -845,6 +879,13 @@ function updateNote(id, text) {
 
   const card = $(`.link-card[data-id="${id}"]`);
   if (card) card.classList.toggle('has-note', !!STATE.notes[id]);
+
+  // Update tooltip content
+  const ni = $(`#ni-${id}`);
+  if (ni) {
+    const tip = $('.note-tooltip', ni);
+    if (tip) tip.textContent = text.trim();
+  }
 
   // Show saved indicator
   clearTimeout(noteTimers[id]);
