@@ -909,7 +909,10 @@ function updateProgress() {
 // ─── Footer ───
 function renderFooter() {
   const d = DATA.lastUpdated ? new Date(DATA.lastUpdated) : null;
-  const ts = d ? d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Unknown';
+  const ts = d ? d.toLocaleString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short'
+  }) : 'Unknown';
   $('#footer').textContent = `Last updated: ${ts} · Managed by OpenClaw Research Agent`;
 }
 
