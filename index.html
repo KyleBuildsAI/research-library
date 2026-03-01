@@ -807,7 +807,7 @@
 
 let DATA = null;
 let STATE = { reviewed: [], notes: {} };
-let filter = 'all';
+let filter = 'pending';
 let query = '';
 let dirty = false;
 let saveTimer = null;
@@ -928,10 +928,10 @@ function renderFilters() {
   const unprocessed = all.filter(l => l.status === 'unprocessed').length;
 
   const chips = [
-    { k: 'all', label: 'All', count: all.length, dot: 'all' },
-    { k: 'reviewed', label: 'Reviewed', count: reviewed, dot: 'reviewed' },
     { k: 'pending', label: 'Pending', count: pending, dot: 'pending' },
+    { k: 'reviewed', label: 'Reviewed', count: reviewed, dot: 'reviewed' },
     { k: 'unprocessed', label: 'Unprocessed', count: unprocessed, dot: 'unprocessed' },
+    { k: 'all', label: 'All', count: all.length, dot: 'all' },
   ];
 
   $('#filters').innerHTML = chips.map(c =>
