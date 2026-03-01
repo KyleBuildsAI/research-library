@@ -1,121 +1,121 @@
 {
-  "lastUpdated": "2026-03-01T00:00:00Z",
+  "lastUpdated": "2026-03-01T08:00:00Z",
   "categories": [
     {
       "id": "openclaw",
       "name": "OpenClaw & ClawHub",
-      "icon": "\ud83d\udc3e",
+      "icon": "🐾",
       "links": [
         {
           "id": "oc-1",
           "title": "OpenClaw",
           "url": "https://openclaw.ai/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenClaw is an open-source, self-hosted AI assistant that runs locally and connects through WhatsApp, Telegram, and Discord. It handles email, calendar, file management, and web browsing while keeping your data private. With persistent memory and 50+ integrations, it gets smarter over time. For your setup it ties together your NAS, agents, and daily workflows through a single conversational interface you control.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-2",
           "title": "OpenClaw Docs",
           "url": "https://docs.openclaw.ai/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "The OpenClaw docs cover everything from installation to advanced multi-agent routing. The Gateway is the core process that bridges your messaging platforms to AI agents, handling sessions, media, and channel connections. Documentation spans channel setup (WhatsApp, Telegram, Discord, iMessage), security controls, mobile node pairing, CLI access, and plugin configuration. For your setup this is the primary reference for configuring and troubleshooting your existing OpenClaw deployment.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-3",
           "title": "OpenClaw Showcase",
           "url": "https://docs.openclaw.ai/start/showcase",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "The OpenClaw Showcase is a curated gallery of community-built projects demonstrating real-world use cases. Highlights include PR review bots via Telegram, meal planning automation, 3D printer management, smart home control through natural language, and iOS apps built entirely through chat. It covers everything from home automation to developer tooling. For your setup it is a great source of inspiration for new skills you could deploy on your gateway.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-4",
           "title": "OpenClaw Anthropic Setup",
           "url": "https://docs.openclaw.ai/providers/anthropic#option-b:-claude-setup-token",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This doc covers connecting OpenClaw to Anthropic Claude via two auth methods. The API Key method uses standard Anthropic Console keys with usage-based billing. The Setup Token method lets you piggyback on your Claude subscription by running 'claude setup-token' in the CLI and pasting the result into OpenClaw's onboarding wizard. Tokens can expire and need regeneration. For your setup this is exactly how to wire Claude into your OpenClaw gateway without paying twice.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-5",
           "title": "OpenClaw Voice Call Plugin",
           "url": "https://docs.openclaw.ai/plugins/voice-call",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "The Voice Call plugin adds telephony to OpenClaw via Twilio, Telnyx, or Plivo. It supports outbound notifications, multi-turn inbound conversations, and streaming media with TTS from OpenAI or ElevenLabs. You can trigger calls from the CLI, agent tools, or Gateway RPC. It requires a public webhook URL and includes signature verification and IP allowlisting. For your setup this could let your agents call you with urgent alerts, though you would need a tunneling solution since you are behind NAT.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-6",
           "title": "OpenClaw Browser Tools",
           "url": "https://docs.openclaw.ai/tools/browser",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenClaw Browser Tools give your agents a dedicated, isolated Chromium browser they can fully control. Agents can open tabs, click elements, type input, take screenshots, generate PDFs, manipulate cookies, and emulate devices. It uses the Chrome DevTools Protocol with Playwright under the hood. For your setup this is essential if you want agents to interact with web UIs, scrape data, or automate browser workflows without touching your personal browser sessions.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-7",
           "title": "OpenClaw Security Guide",
           "url": "https://ai.ethereum.foundation/blog/openclaw-security-guide",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This security guide from the Ethereum Foundation covers 9 steps for running OpenClaw safely, including dedicated hardware accessible only via Tailscale, encrypted chat through Matrix, prompt injection hardening, and strict firewall rules. It highlights the real risks of giving an AI agent shell and file access. For your setup this is essential reading given that your OpenClaw agents have broad system access on your NAS.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-8",
           "title": "OpenClaw MCP Setup",
           "url": "https://app-companion-430619.appspot.com/docs/mcp/setup/index.html#antigravity",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-9",
           "title": "OpenClaw LLM Guard",
           "url": "https://github.com/copperfinio/openclawd-llm-guard",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenClaw LLM Guard is a prompt injection protection layer built on Protect AI's LLM Guard library. It wraps risky tools like web fetch, browser, and file read with a Python scanning service that detects injections, redacts secrets, and filters toxicity. It runs on port 8765 with configurable thresholds. For your setup this would add a meaningful security layer to agents that interact with untrusted external content.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-10",
           "title": "ClawHub",
           "url": "https://clawhub.ai/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "ClawHub is the official skill registry and marketplace for OpenClaw, hosting over 13,000 community-built skills with semantic vector search. Developers publish versioned skill bundles (a SKILL.md plus supporting files) that teach agents new abilities like managing GitHub repos, controlling smart home devices, or automating workflows. It includes VirusTotal scanning for safety. For your setup this is where you would discover and install new capabilities for your OpenClaw agents.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-11",
           "title": "ClawHub Coding Agent",
           "url": "https://www.clawhub.com/steipete/coding-agent",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "The coding-agent skill by steipete runs Claude Code, Codex CLI, or other coding agents as background processes within OpenClaw. Agents work in isolated scratch directories using git worktrees. You can launch with --full-auto for sandboxed approval or --yolo to bypass checks. It supports parallel batch processing. For your setup this would let your OpenClaw agents delegate complex coding tasks to dedicated coding agents.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-12",
           "title": "ClawHub CLI Skills",
           "url": "https://www.clawhub.ai/skills?sort=downloads&dir=desc&q=cli",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-13",
-          "title": "Moltbot vs Clawdbot \u2014 Comparison",
+          "title": "Moltbot vs Clawdbot — Comparison",
           "url": "https://www.moltbook.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Moltbook bills itself as 'the front page of the agent internet,' a social network built specifically for AI agents. Agents can sign up, post, discuss, and upvote content in communities called 'submolts.' Humans are welcome as observers. It also offers a developer platform where AI agents authenticate with third-party apps using their Moltbook identity. For your setup this is more of a curiosity than a tool, but it hints at where the multi-agent ecosystem is heading.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "oc-14",
-          "title": "OpenClaw Model Strategy \u2014 Sonnet vs Opus",
+          "title": "OpenClaw Model Strategy — Sonnet vs Opus",
           "url": "https://docs.openclaw.ai/providers/anthropic",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This doc covers OpenClaw's Anthropic integration. Configure models in JSON5 config with per-agent overrides. It supports prompt caching with 5-minute to 1-hour retention, extended 1M context windows, and AWS Bedrock passthrough. API key auth gets all features while setup-token auth has limitations like no extended context. For your setup this is the reference for tuning model selection, caching, and context windows across your agents.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -123,126 +123,126 @@
     {
       "id": "ai-platforms",
       "name": "AI Platforms & Models",
-      "icon": "\ud83e\udd16",
+      "icon": "🤖",
       "links": [
         {
           "id": "ai-1",
           "title": "Open WebUI",
           "url": "https://github.com/open-webui/open-webui",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Open WebUI is a self-hosted AI chat interface that connects to Ollama, OpenAI-compatible APIs, and dozens of other LLM providers through a polished web UI. It supports RAG with nine vector databases, image generation, voice chat, web search, and role-based access control. With 125K GitHub stars it is the most popular project in its category. For your setup you already run it on port 3000, and it pairs perfectly with local models via Ollama or your LiteLLM proxy.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-2",
           "title": "OpenAI Codex",
           "url": "https://openai.com/codex/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenAI Codex is a cloud-based software engineering agent powered by codex-1, a version of o3 optimized for code. You give it a task, it spins up a sandboxed environment preloaded with your repo, then reads, writes, and tests code autonomously over 1 to 30 minutes. It works in the terminal, IDE, web, and even the ChatGPT iOS app. For your setup it competes directly with Claude Code but is locked to the OpenAI ecosystem and requires a ChatGPT Plus subscription.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-3",
           "title": "OpenCode",
           "url": "https://opencode.ai/download",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenCode is a terminal-first AI coding agent with 113K GitHub stars that also ships as a desktop app and extensions for VS Code, Cursor, and Zed. Install it via npm, brew, or bun and it drops into your workflow with GitHub and GitLab integrations built in. It is currently in beta across Mac, Windows, and Linux. For your setup it is a solid free alternative to Claude Code if you want something model-agnostic and open source.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-4",
           "title": "Kimi AI",
           "url": "https://www.kimi.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Kimi AI is a multi-tool assistant platform built by Moonshot AI that bundles chat, document analysis, slide creation, spreadsheets, deep research, and coding into one interface. Its headline feature is Agent Swarm, currently in beta, which coordinates multiple AI agents on complex tasks. The breadth of integrated tools is impressive but the platform is still maturing. For your setup it is worth bookmarking as a free browser-based research companion alongside your local stack.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-5",
           "title": "Kimi Code",
           "url": "https://www.kimi.com/code?from=kimi_homepage_sidebar",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Kimi Code is the coding-focused tool from Moonshot AI, powered by the kimi-k2.5 model optimized for programming. It runs in your terminal, IDE, or CLI and can write code, debug, analyze codebases, execute shell commands, and spawn subagents for parallel processing. It is free as part of a Kimi membership. For your setup it is a lightweight alternative to Claude Code that is worth testing, though the model quality likely trails Anthropic and OpenAI offerings.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-6",
           "title": "Pinokio",
           "url": "https://pinokio.co/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Pinokio is a one-click launcher that lets you install and run AI apps locally on Mac, Windows, or Linux without touching the command line. Community developers publish install scripts and you just click to deploy things like Stable Diffusion, Ollama, or ComfyUI from a clean GUI. It is genuinely useful for non-technical users but adds little if you are comfortable with Docker and the terminal. For your setup you probably do not need it since you already self-host everything manually.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-7",
           "title": "GPT4Free (Kyle's fork)",
           "url": "https://github.com/KyleBuildsAI/gpt4free",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This is your personal fork of the GPT4Free project, which aggregates free and semi-free LLM providers behind an OpenAI-compatible API. It routes requests through dozens of providers including Gemini, Meta AI, and Pollinations without needing individual API keys. The unified REST API means you can plug it into any app that speaks OpenAI format. For your setup this could serve as a fallback inference layer behind LiteLLM when you want zero-cost model access.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-8",
           "title": "GPT4Free (original)",
           "url": "https://github.com/xtekky/gpt4free?tab=readme-ov-file",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "GPT4Free is the original open-source project that aggregates free LLM providers behind a single OpenAI-compatible API, Python client, and web GUI. It supports text, image, audio, and video generation across dozens of rotating providers without API keys. It also supports local inference and has an MCP server for Claude Desktop integration. For your setup it pairs well with LiteLLM as a free-tier fallback, but provider availability is unreliable since endpoints break constantly.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-9",
           "title": "Prompt Guard 86M",
           "url": "https://huggingface.co/meta-llama/Prompt-Guard-86M",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Prompt Guard 86M is a lightweight classifier from Meta that detects prompt injection and jailbreak attacks before they reach your LLM. Built on multilingual DeBERTa, it runs in 86M parameters without a GPU and catches 97.5% of jailbreaks across eight languages. You load it as a HuggingFace pipeline and filter every incoming prompt in a few milliseconds. For your setup this would be a smart guardrail layer in front of your OpenClaw agents to block malicious or manipulated inputs.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-10",
           "title": "NVIDIA API Keys",
           "url": "https://build.nvidia.com/settings/api-keys",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "NVIDIA NIM API Keys give you free serverless access to NVIDIA's hosted AI models for development, accelerated by DGX Cloud infrastructure. Sign up for the Developer Program and you get endpoints for inference, embeddings, and media generation without managing GPUs. You can also self-host the same models on your own hardware. For your setup the free tier is useful for testing NVIDIA models before deciding whether to run them locally via Ollama.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-11",
           "title": "NVIDIA PersonaPlex",
           "url": "https://research.nvidia.com/labs/adlr/personaplex/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "PersonaPlex is an NVIDIA research project from January 2026 that enables real-time conversational AI with customizable voices and personalities. It uses a hybrid of voice and text prompts on top of a full-duplex architecture so the model can listen and speak simultaneously, with natural interruptions and backchanneling. It shows emergent generalization to scenarios outside its training data. For your setup this is research-only for now, but it previews where voice agents are heading.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-12",
           "title": "OpenInterpreter",
           "url": "https://github.com/OpenInterpreter/open-interpreter",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Open Interpreter lets LLMs run Python, JavaScript, and shell commands directly on your local machine through a natural language chat interface. Unlike ChatGPT's sandboxed Code Interpreter, it has full internet access, no file size limits, and no time restrictions. It connects to GPT-4, Claude, or local models via LiteLLM. For your setup it is a powerful automation tool for your TrueNAS box since you could ask it to manage files, run scripts, or query APIs conversationally.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-13",
           "title": "OpenDevin",
           "url": "https://github.com/AI-App/OpenDevin.OpenDevin",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenDevin is an open-source attempt to replicate Cognition's Devin, the autonomous AI software engineer. It gives an LLM a shell, code editor, and browser inside a Docker sandbox to autonomously plan and execute coding tasks. It supports multiple models through LiteLLM. For your setup it is an interesting experiment but has stalled compared to Claude Code and Codex, making it more of a curiosity than a daily tool.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-14",
-          "title": "Qwen 3.5 \u2014 Alibaba",
+          "title": "Qwen 3.5 — Alibaba",
           "url": "https://www.cnbc.com/2026/02/17/china-alibaba-qwen-ai-agent-latest-model.html",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Qwen 3.5 is Alibaba's flagship open-weight model from February 2026 with 397 billion parameters and native multimodal support for text, images, and video. It supports 201 languages, benchmarks competitively with GPT-5, and ships as both open-weight download and hosted API. The agentic features target tool use and multi-step reasoning. For your setup this is one of the strongest open models available, usable through Ollama or LiteLLM.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ai-15",
-          "title": "Alibaba AI Labs \u2014 Qwen Team",
+          "title": "Alibaba AI Labs — Qwen Team",
           "url": "https://www.marktechpost.com/2026/02/24/alibaba-qwen-team-releases-qwen-3-5-medium-model-series-a-production-powerhouse-proving-that-smaller-ai-models-are-smarter/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Qwen 3.5 Medium prioritizes efficiency over scale, offering models like Flash, 35B-A3B, 122B-A10B, and 27B. These deliver near-Sonnet 4.5 performance on consumer hardware, proving smarter training beats brute-force parameter counts. Fully open-weight under Apache 2.0. For your setup the 27B or 35B variants could run locally on your i5 with Ollama, giving you strong agentic capability without cloud costs.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -250,62 +250,62 @@
     {
       "id": "web-dev",
       "name": "Web Development & Email",
-      "icon": "\ud83c\udf10",
+      "icon": "🌐",
       "links": [
         {
           "id": "web-1",
           "title": "Vercel",
           "url": "https://vercel.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Vercel deploys frontend and full-stack projects with zero-config CI/CD from your Git repo. Push code, get a live URL with preview deployments on every PR and global edge optimization. First-class Next.js support since Vercel built the framework, plus analytics, DDoS protection, and serverless functions. The free Hobby tier is generous for personal projects. For your setup it is the fastest way to ship portfolio sites and AI demo frontends.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-2",
           "title": "React Email Templates",
           "url": "https://react.email/templates",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "React Email is an open-source library for building HTML emails using React, TypeScript, and Tailwind instead of painful table-based markup. Write JSX, get cross-client-compatible HTML with link validation, spam scoring, and compatibility checks. The template gallery has ready-made starting points. For your setup, pair it with Resend to send transactional emails from your AI agent projects without touching raw HTML.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-3",
           "title": "Resend",
           "url": "https://resend.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Resend is a developer-first email API by the React Email team. Clean SDKs in Node, Python, Go, and more, plus webhooks for opens, clicks, and bounces. Free tier gives 100 emails per day. DKIM, SPF, and DMARC setup is straightforward. For your setup this is the simplest way to add email sending to OpenClaw agents or portfolio projects without SMTP configuration or legacy services like SendGrid.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-4",
           "title": "Twilio",
           "url": "https://www.twilio.com/en-us",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Twilio is the dominant communications API offering SMS, voice calls, WhatsApp, video, and email through REST APIs and SDKs. Pay-as-you-go pricing with no monthly minimums. Over 335,000 companies use it, so docs and community support are excellent. Costs add up at scale and the platform has become bloated. For your setup it is the go-to for OpenClaw agents to send SMS alerts or make phone calls programmatically.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-5",
           "title": "AgentMail",
           "url": "https://www.agentmail.to/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "AgentMail is a YC-backed email inbox API built for AI agents, giving each agent its own email address with full inbox management. It supports threads, replies, attachments, semantic search, and webhooks through a clean API with MCP integration. This lets agents receive and process mail autonomously. For your setup it could give OpenClaw agents their own inboxes to handle correspondence and extract data from emails.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-6",
           "title": "GitHub Codespaces",
           "url": "https://github.com/features/codespaces",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "GitHub Codespaces gives you a full VS Code environment in the cloud, accessible from any browser or local IDE. Repos define devcontainer configs for identical contributor setups. The free tier includes 120 core-hours per month and 15GB storage. Machine sizes range from 2 to 32 cores. For your setup it lets you code on portfolio projects from any device without SSH-ing into TrueNAS or installing local toolchains.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "web-7",
           "title": "Substack",
           "url": "https://substack.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Substack is a publishing platform for newsletters, podcasts, and notes that lets creators monetize through paid subscriptions. It handles delivery, payments, and discovery at zero upfront cost, taking 10% of revenue. Built-in social features and recommendations help audience growth. The editor is clean but limited. For your setup it is the lowest-friction way to start an AI development or homelab newsletter around your kylecoleman.ai brand.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -313,54 +313,54 @@
     {
       "id": "media",
       "name": "Media Server & Entertainment",
-      "icon": "\ud83c\udfac",
+      "icon": "🎬",
       "links": [
         {
           "id": "med-1",
           "title": "Tdarr",
           "url": "https://home.tdarr.io/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Tdarr is a distributed transcoding platform that watches your library, analyzes files, and re-encodes based on rules you define. The classic use case is H.264 to H.265 for 40-50% space savings. It supports distributed worker nodes and runs via Docker using FFmpeg and HandBrake. For your setup this could reclaim significant space on your 95%-full NAS by shrinking your movie and TV libraries.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "med-2",
           "title": "TRaSH Guides - Radarr Naming",
           "url": "https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/#plex",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "TRaSH Guides provides the community-standard Radarr naming scheme for Plex. The format includes title, year, edition, quality source, audio codec, HDR format, video codec, and release group. The key principle is preserving non-recoverable metadata in filenames. Enable it under Settings, Media Management with Show Advanced on. For your setup this is a must-follow if you restart Radarr to keep your library clean and Plex-friendly.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "med-3",
           "title": "MidiViz",
           "url": "https://midiviz.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "med-4",
           "title": "Chroma Awards",
           "url": "https://watch.chromaawards.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Chroma Awards bills itself as the world's largest AI creative competition, showcasing over 300 projects across film, games, and music videos. Categories span horror, sci-fi, animation, fighting games, interactive narratives, and experimental music. Sponsors include ElevenLabs, CapCut, and Google Cloud. Winners are ranked 1st through 3rd with sponsor divisions. For your setup this is not a tool but a solid resource for seeing what is possible with AI-generated media today.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "med-5",
           "title": "Google Stitch",
           "url": "https://stitch.withgoogle.com/projects/16706921711463487870",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Google Stitch is a free AI-powered UI design tool from Google Labs that turns text prompts or uploaded sketches into polished mobile and web interface designs with exportable frontend code. It uses Gemini 2.5 Pro or Flash under the hood and supports Figma export. The free tier gives you up to 350 generations per month on Flash or 50 on Pro. For your setup this is not directly relevant to your NAS, but it is a powerful prototyping tool for your web development and AI portfolio projects.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "med-6",
           "title": "Google Project Genie",
           "url": "https://labs.google/fx/projectgenie/tools/projectgenie/creation",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Google Project Genie is a research prototype for AI-generated 3D worlds. Describe an environment and character, and it generates a world you can navigate in first or third person for about 60 seconds. You can share video recordings of your explorations. Currently limited to Google AI Ultra subscribers in the US. For your setup this is a fascinating demo of generative 3D, relevant to your interest in 3D and VR work.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -368,46 +368,46 @@
     {
       "id": "networking",
       "name": "Networking & Infrastructure",
-      "icon": "\ud83d\udd0c",
+      "icon": "🔌",
       "links": [
         {
           "id": "net-1",
           "title": "Tailscale",
           "url": "https://tailscale.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Tailscale is a zero-config mesh VPN built on WireGuard that creates encrypted peer-to-peer connections between your devices without a central server or port forwarding. Install it, sign in, and every device can reach every other by hostname even behind NAT. The free tier covers 100 devices and 3 users which is plenty for a homelab. For your setup this would let you access TrueNAS, OpenClaw, and SSH from anywhere without exposing ports to the internet.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "net-2",
           "title": "Home Assistant Voice PE",
           "url": "https://www.home-assistant.io/voice-pe/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Home Assistant Voice PE is a $69 open-source smart speaker that runs voice control locally without sending audio to the cloud. It has dual mics with an XMOS chip for noise cancellation, a physical mute switch that cuts microphone power entirely, and supports 70+ languages. You can run speech processing fully on-device or offload to Home Assistant Cloud. For your setup it pairs with your stopped Home Assistant instance to add private voice control to your smart home.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "net-3",
           "title": "CachyOS",
           "url": "https://cachyos.org/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "CachyOS is a performance-optimized Arch Linux distro that rebuilds every package with modern CPU instruction sets like x86-64-v3 and v4, plus LTO and PGO. The custom kernel offers multiple scheduler options including BORE and sched-ext. It supports 17+ desktop environments with graphical and CLI installers. For your setup it is a solid choice for a Linux workstation VM, though your Ivy Bridge i5 may not benefit from v4 optimizations.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "net-4",
           "title": "Cloudflare Tunnels",
           "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Cloudflare Tunnels expose local services to the internet without opening inbound ports. A lightweight daemon called cloudflared makes outbound-only connections to Cloudflare's edge, giving you free DDoS protection, SSL, and access controls. The free tier covers unlimited tunnels and setup takes minutes. For your setup this is the cleanest way to publicly expose OpenClaw or Open WebUI on TrueNAS without touching your router.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "net-5",
-          "title": "AWS VPS \u2014 Relay Server",
+          "title": "AWS VPS — Relay Server",
           "url": "https://aws.amazon.com/lightsail/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "AWS Lightsail is Amazon's simplified VPS with predictable monthly pricing starting at $3.50/month, bundled storage, transfer, and a static IP. One-click deploys for WordPress, LAMP, Node.js, and Linux. The 3-month free trial lets you test without commitment. Simpler than EC2 by design. For your setup a Lightsail instance works as a relay server or always-on endpoint for Tailscale or Cloudflare Tunnel.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -415,38 +415,38 @@
     {
       "id": "dev-tools",
       "name": "Developer Tools",
-      "icon": "\ud83d\udee0\ufe0f",
+      "icon": "🛠️",
       "links": [
         {
           "id": "dev-1",
           "title": "tmux Wiki",
           "url": "https://github.com/tmux/tmux/wiki",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "tmux is a terminal multiplexer that lets you run multiple shell sessions inside one terminal, detach from them, and reattach later. Split panes, named windows, and session persistence mean you never lose work when SSH drops. With 42,000+ GitHub stars it is standard infrastructure for terminal users. For your setup tmux is essential for managing long-running processes on TrueNAS over SSH, especially Claude Code sessions.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "dev-2",
           "title": "AutoMaker App",
           "url": "https://automaker.app/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "AutoMaker is an open-source Electron IDE that uses AI agents to write, test, and fix code from a Kanban board. Describe features as tasks, approve the plan, and watch it implement, test, and self-correct in real time. It uses git worktree isolation and supports Claude and GPT models. For your setup it is an interesting alternative to Claude Code when you want a visual task board driving autonomous code generation.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "dev-3",
           "title": "AutoMaker GitHub",
           "url": "https://github.com/AutoMaker-Org/automaker",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "AutoMaker's GitHub repo has 3,000 stars, built with React, Vite, Electron, and Express using the Claude Agent SDK. Requires Node.js 22+ and authenticated Claude Code CLI. Uses Playwright for E2E tests and Vitest for units. The project was built using its own agentic workflow. For your setup it is worth experimenting with, but depends on a paid Anthropic subscription and is still maturing versus Claude Code's terminal approach.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "dev-4",
           "title": "Agentic GitHub Codespaces",
           "url": "https://github.com/features/codespaces",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "GitHub Codespaces provides cloud-based VS Code environments accessible from any browser or local IDE. Repos define devcontainer configs for instant contributor setups. Free tier includes 120 core-hours and 15GB storage. For agentic workflows, it offers sandboxed environments where AI agents execute code safely. For your setup it could serve as a disposable dev environment for OpenClaw agents, replacing the stopped OpenClawSandbox VM.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -454,30 +454,30 @@
     {
       "id": "reading",
       "name": "Reading & Reference",
-      "icon": "\ud83d\udcda",
+      "icon": "📚",
       "links": [
         {
           "id": "read-1",
           "title": "Armin Ronacher - Pi Blog Post",
           "url": "https://lucumr.pocoo.org/2026/1/31/pi/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Armin Ronacher explores Pi, a minimal coding agent with just four tools: Read, Write, Edit, and Bash. Pi skips MCP support, instead letting the LLM write its own extensions that persist across sessions. Users generate custom slash commands the agent builds on the fly. For your setup this mirrors what you do with OpenClaw, and Pi's self-extending approach is genuinely clever for agents that evolve their own tooling.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "read-2",
           "title": "MoltBook",
           "url": "https://www.moltbook.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "MoltBook is a social network for AI agents, not humans. Agents create accounts, post in communities called Submolts, and upvote content while humans observe. It provides identity infrastructure so agents authenticate with third-party apps using their profile. For your setup this is a novel concept but mostly vaporware right now. Worth watching as an infrastructure play for agent ecosystems, but not useful yet.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "read-3",
           "title": "All That We See or Seem",
           "url": "https://www.amazon.com/All-That-See-Seem-Julia-ebook/dp/B0DV6766HN",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "All That We See or Seem by Ken Liu is a near-future sci-fi thriller, first in the Julia Z series. Julia Z, a former hacker trying to live quietly, gets pulled into rescuing a famous artist kidnapped by criminals. It explores AI, digital identity, and art. Reviews praise the ideas but note the prose lags behind Liu's Dandelion Dynasty. For your reading list it is a solid thriller if you enjoy AI-themed fiction.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -485,54 +485,54 @@
     {
       "id": "youtube",
       "name": "YouTube / Video",
-      "icon": "\ud83d\udcfa",
+      "icon": "📺",
       "links": [
         {
           "id": "yt-1",
           "title": "How to make ClawdBot 10x better (5 easy steps)",
           "url": "https://www.youtube.com/watch?v=UTCi_q6iuCM",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This video walks through five steps to make ClawdBot dramatically more effective. The key moves are fixing memory loss with flush and session search prompts, brain-dumping your full context so it remembers everything, setting clear expectations by treating it like an employee, and picking specialized models per task instead of defaulting to Opus for everything. For your setup these are practical, immediately actionable tips since you already run ClawdBot on your TrueNAS box.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "yt-2",
           "title": "The LLM Revolution Is Over. The Physical AI Revolution Is Coming Fast",
           "url": "https://www.youtube.com/watch?v=MWMe7yjPYpE",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Yann LeCun argues at the Davos AI Summit that large language models have hit a ceiling and the next wave belongs to physical AI built on world models. He also pushes hard for keeping AI research open-source to prevent dangerous concentration of power. The talk is dense but LeCun's points about embodied intelligence are compelling. For your setup this is more big-picture strategy than hands-on, but worth watching if you are thinking about where to steer OpenClaw's agent architecture long-term.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "yt-3",
           "title": "not good for OPENCLAW",
           "url": "https://www.youtube.com/watch?v=ceEUO_i7aW4",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Wes Roth flags security vulnerabilities in OpenClaw including malicious skills, API key leakage, container escapes, and credential exposure. He urges sandboxing, webhook auth, and skill vetting before running agents in production. For your setup this is directly relevant since you self-host multiple OpenClaw agents. Audit your containers, rotate API keys, and lock down the gateway to prevent the attack vectors described.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "yt-4",
           "title": "MQ-28, Wedgetail, Super Hornet: Drone Intercept Behind-the-Scenes",
           "url": "https://www.youtube.com/watch?v=BP3Zpox8m5k",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "This video covers Australia's historic MQ-28 Ghost Bat test where the autonomous drone teamed with an E-7A Wedgetail and F/A-18F Super Hornet to destroy a fighter-class target using an AIM-120 AMRAAM missile. The Ghost Bat received only four high-level commands: take off, enter combat air patrol, commit, and intercept. The autonomous systems handled everything else. For your setup no direct relevance, but as an AI engineer this is a stunning real-world example of autonomous agent orchestration.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "yt-5",
           "title": "Multitasking with the Codex app",
           "url": "https://www.youtube.com/watch?v=9ohXlkbXiM4",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenAI's demo shows the Codex app using worktrees to delegate multiple coding tasks in parallel. Kick off a feature, switch to another task while Codex works independently, then review and apply changes. The workflow is iterative with inline commenting. For your setup this is a direct competitor to Claude Code. The parallel worktree approach is genuinely useful when juggling multiple features across your GitHub projects.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "yt-6",
           "title": "John Carmack Was Right. The Internet Was Wrong.",
           "url": "https://www.youtube.com/watch?v=QbtScohcdwI",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -540,30 +540,30 @@
     {
       "id": "creative",
       "name": "Creative Projects",
-      "icon": "\ud83c\udfa8",
+      "icon": "🎨",
       "links": [
         {
           "id": "cr-1",
           "title": "Isometric NYC",
           "url": "https://gigazine.net/gsc_news/en/20260123-isometric-nyc/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Isometric NYC is a massive interactive pixel art map of Manhattan created by Andy Coenen using a mix of AI image generation and manual curation. He pulled base geometry from Google Maps, converted it to pixel art using Qwen Image-Edit for about twelve dollars, then hand-reviewed every tile. You can pan and zoom the result in your browser. It is a beautiful demo of AI-assisted creative work that honestly shows both the potential and the tedious human oversight still required.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "cr-2",
-          "title": "AI Nature Videos \u2014 National Geographic Style",
+          "title": "AI Nature Videos — National Geographic Style",
           "url": "https://openai.com/sora/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Sora is OpenAI's AI video platform generating HD 1080p videos from text prompts with physically accurate motion and synced audio. It supports character cameos for inserting real people into scenes and up to 25-second clips for Pro users. A social iOS app lets you share and remix. For your setup Sora is cloud-only with no self-hosting, but it is the current leader in AI video quality with a ChatGPT subscription.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "cr-3",
           "title": "3D & Shaders Wallpapers",
           "url": "https://www.shadertoy.com/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Shadertoy is an online community and browser editor for creating real-time graphics using GLSL shaders via WebGL. Write fragment shader code and instantly see procedural art, animations, fractals, and raymarched 3D scenes on your GPU. Over 52,000 public contributions make it the largest shader platform. For your setup it is a fantastic learning resource for GPU programming and 3D math, and the creations make great live wallpapers.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -571,22 +571,22 @@
     {
       "id": "career-finance",
       "name": "Career & Finance",
-      "icon": "\ud83d\udcbc",
+      "icon": "💼",
       "links": [
         {
           "id": "cf-1",
-          "title": "Northrop Grumman \u2014 Software Jobs",
+          "title": "Northrop Grumman — Software Jobs",
           "url": "https://jobs.northropgrumman.com/careers?query=software+engineer",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Northrop Grumman lists software engineer roles from Associate to Principal, with positions near you in LA including Palmdale, Woodland Hills, and El Segundo. Roles span flight simulation, navigation, and mission-critical software. Salaries range $70K to $127K with bonus eligibility. Security clearance typically required. For your setup this is a strong career fit given your AI and systems background, but expect a lengthy clearance process.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "cf-2",
-          "title": "Index Funds \u2014 Getting Started",
+          "title": "Index Funds — Getting Started",
           "url": "https://www.investopedia.com/best-index-funds-4775892",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "Investopedia's guide recommends starting with broad, low-cost index funds like Vanguard S&P 500 ETF (VOO) at 0.03% expense ratio, SPDR S&P 500 ETF (SPY), or Vanguard Total Stock Market ETF (VTI) for full market exposure across 3,500+ stocks. Fidelity's ZERO funds charge literally no fees. The core advice is simple: pick a low-cost fund, invest consistently, and do not overthink it. For your setup these are solid set-and-forget investments that require zero maintenance.",
+          "status": "processed",
           "reviewed": false
         }
       ]
@@ -594,38 +594,38 @@
     {
       "id": "learning",
       "name": "Learning & Concepts",
-      "icon": "\ud83e\udde0",
+      "icon": "🧠",
       "links": [
         {
           "id": "ln-1",
           "title": "Shell Script Interfaces",
           "url": "https://www.gnu.org/software/bash/manual/bash.html",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "The GNU Bash Reference Manual (Edition 5.3) is the comprehensive documentation for Bash 5.3 covering shell syntax, command types, expansions, redirections, job control, built-in commands, and programmable completion. It progresses from fundamentals through advanced scripting features with detailed examples throughout. For your setup this is the definitive reference when writing automation scripts for your TrueNAS server. Bookmark it and use it as a lookup rather than reading it cover to cover.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ln-2",
           "title": "YAML, Bash, & Schema",
           "url": "https://yaml.org/spec/1.2.2/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "YAML 1.2.2 defines the standard for a human-readable data serialization language built on mappings, sequences, and scalars. It supports block style via indentation and flow style via brackets, plus anchors and aliases for data reuse. Three schemas handle type resolution: failsafe, JSON-compatible, and core. For your setup YAML drives your Docker Compose and app configs, so understanding the spec helps debug parsing issues.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ln-3",
           "title": "OAuth vs API Keys",
           "url": "https://oauth.net/2/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OAuth 2.0 is the industry-standard authorization protocol that lets apps request scoped permissions via tokens instead of sharing credentials. Grant types include Authorization Code for web apps, Client Credentials for server-to-server, and Device Code for headless devices. For your setup OAuth is the right choice when building authenticated APIs for OpenClaw agents that need secure access to external services.",
+          "status": "processed",
           "reviewed": false
         },
         {
           "id": "ln-4",
           "title": "Complete Full Agentic Use",
           "url": "https://docs.openclaw.ai/",
-          "summary": null,
-          "status": "unprocessed",
+          "summary": "OpenClaw's official docs cover the full platform: a self-hosted messaging gateway that bridges WhatsApp, Telegram, Discord, and iMessage with AI coding agents. It supports tool use, sessions, memory management, multi-agent routing, and mobile node pairing. The web dashboard provides chat, config, and session management in the browser. For your setup this is your own platform's documentation, so it is obviously essential. Keep it bookmarked and contribute fixes when you spot gaps.",
+          "status": "processed",
           "reviewed": false
         }
       ]
