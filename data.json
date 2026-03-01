@@ -1,150 +1,633 @@
 {
-  "lastUpdated": "2026-02-26T23:45:00Z",
+  "lastUpdated": "2026-03-01T00:00:00Z",
   "categories": [
     {
       "id": "openclaw",
       "name": "OpenClaw & ClawHub",
-      "icon": "🐾",
+      "icon": "\ud83d\udc3e",
       "links": [
-        {"id": "oc-1", "title": "OpenClaw", "url": "https://openclaw.ai/", "summary": "OpenClaw platform main site", "status": "processed", "reviewed": false},
-        {"id": "oc-2", "title": "OpenClaw Docs", "url": "https://docs.openclaw.ai/", "summary": "Official documentation for OpenClaw", "status": "processed", "reviewed": false},
-        {"id": "oc-3", "title": "OpenClaw Showcase", "url": "https://docs.openclaw.ai/start/showcase", "summary": "Project showcase with community examples", "status": "processed", "reviewed": false},
-        {"id": "oc-4", "title": "OpenClaw Anthropic Setup", "url": "https://docs.openclaw.ai/providers/anthropic#option-b:-claude-setup-token", "summary": "Claude setup token guide for Anthropic provider", "status": "processed", "reviewed": false},
-        {"id": "oc-5", "title": "OpenClaw Voice Call Plugin", "url": "https://docs.openclaw.ai/plugins/voice-call", "summary": "Voice call plugin documentation", "status": "processed", "reviewed": false},
-        {"id": "oc-6", "title": "OpenClaw Browser Tools", "url": "https://docs.openclaw.ai/tools/browser", "summary": "Browser automation tools documentation", "status": "processed", "reviewed": false},
-        {"id": "oc-7", "title": "OpenClaw Security Guide", "url": "https://ai.ethereum.foundation/blog/openclaw-security-guide", "summary": "Security best practices for OpenClaw deployments", "status": "processed", "reviewed": false},
-        {"id": "oc-8", "title": "OpenClaw MCP Setup", "url": "https://app-companion-430619.appspot.com/docs/mcp/setup/index.html#antigravity", "summary": "MCP antigravity setup guide", "status": "processed", "reviewed": false},
-        {"id": "oc-9", "title": "OpenClaw LLM Guard", "url": "https://github.com/copperfinio/openclawd-llm-guard", "summary": "LLM guard integration for OpenClaw", "status": "processed", "reviewed": false},
-        {"id": "oc-10", "title": "ClawHub", "url": "https://clawhub.ai/", "summary": "ClawHub main site — skill marketplace", "status": "processed", "reviewed": false},
-        {"id": "oc-11", "title": "ClawHub Coding Agent", "url": "https://www.clawhub.com/steipete/coding-agent", "summary": "Coding agent reference on ClawHub", "status": "processed", "reviewed": false},
-        {"id": "oc-12", "title": "ClawHub CLI Skills", "url": "https://www.clawhub.ai/skills?sort=downloads&dir=desc&q=cli", "summary": "Top CLI skills sorted by downloads", "status": "processed", "reviewed": false},
-        {"id": "oc-13", "title": "Moltbot vs Clawdbot — Comparison", "url": "https://www.moltbook.com/", "summary": "Evaluate Moltbot capabilities vs OpenClaw's Clawdbot — feature comparison and use cases", "status": "unprocessed", "reviewed": false},
-        {"id": "oc-14", "title": "OpenClaw Model Strategy — Sonnet vs Opus", "url": "https://docs.openclaw.ai/providers/anthropic", "summary": "Plan: Use Sonnet for planning tasks, Opus for code generation — evaluate cost vs quality tradeoff", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "oc-1",
+          "title": "OpenClaw",
+          "url": "https://openclaw.ai/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-2",
+          "title": "OpenClaw Docs",
+          "url": "https://docs.openclaw.ai/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-3",
+          "title": "OpenClaw Showcase",
+          "url": "https://docs.openclaw.ai/start/showcase",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-4",
+          "title": "OpenClaw Anthropic Setup",
+          "url": "https://docs.openclaw.ai/providers/anthropic#option-b:-claude-setup-token",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-5",
+          "title": "OpenClaw Voice Call Plugin",
+          "url": "https://docs.openclaw.ai/plugins/voice-call",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-6",
+          "title": "OpenClaw Browser Tools",
+          "url": "https://docs.openclaw.ai/tools/browser",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-7",
+          "title": "OpenClaw Security Guide",
+          "url": "https://ai.ethereum.foundation/blog/openclaw-security-guide",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-8",
+          "title": "OpenClaw MCP Setup",
+          "url": "https://app-companion-430619.appspot.com/docs/mcp/setup/index.html#antigravity",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-9",
+          "title": "OpenClaw LLM Guard",
+          "url": "https://github.com/copperfinio/openclawd-llm-guard",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-10",
+          "title": "ClawHub",
+          "url": "https://clawhub.ai/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-11",
+          "title": "ClawHub Coding Agent",
+          "url": "https://www.clawhub.com/steipete/coding-agent",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-12",
+          "title": "ClawHub CLI Skills",
+          "url": "https://www.clawhub.ai/skills?sort=downloads&dir=desc&q=cli",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-13",
+          "title": "Moltbot vs Clawdbot \u2014 Comparison",
+          "url": "https://www.moltbook.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "oc-14",
+          "title": "OpenClaw Model Strategy \u2014 Sonnet vs Opus",
+          "url": "https://docs.openclaw.ai/providers/anthropic",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "ai-platforms",
       "name": "AI Platforms & Models",
-      "icon": "🤖",
+      "icon": "\ud83e\udd16",
       "links": [
-        {"id": "ai-1", "title": "Open WebUI", "url": "https://github.com/open-webui/open-webui", "summary": "Self-hosted AI chat interface with model management", "status": "processed", "reviewed": false},
-        {"id": "ai-2", "title": "OpenAI Codex", "url": "https://openai.com/codex/", "summary": "OpenAI's coding agent for software tasks", "status": "processed", "reviewed": false},
-        {"id": "ai-3", "title": "OpenCode", "url": "https://opencode.ai/download", "summary": "AI-powered code editor", "status": "processed", "reviewed": false},
-        {"id": "ai-4", "title": "Kimi AI", "url": "https://www.kimi.com/", "summary": "Moonshot AI's Kimi assistant", "status": "processed", "reviewed": false},
-        {"id": "ai-5", "title": "Kimi Code", "url": "https://www.kimi.com/code?from=kimi_homepage_sidebar", "summary": "Kimi code assistant for development", "status": "processed", "reviewed": false},
-        {"id": "ai-6", "title": "Pinokio", "url": "https://pinokio.co/", "summary": "One-click AI app launcher and installer", "status": "processed", "reviewed": false},
-        {"id": "ai-7", "title": "GPT4Free (Kyle's fork)", "url": "https://github.com/KyleBuildsAI/gpt4free", "summary": "Kyle's fork of gpt4free for free LLM API proxying", "status": "processed", "reviewed": false},
-        {"id": "ai-8", "title": "GPT4Free (original)", "url": "https://github.com/xtekky/gpt4free?tab=readme-ov-file", "summary": "Original gpt4free — free GPT API proxy project", "status": "processed", "reviewed": false},
-        {"id": "ai-9", "title": "Prompt Guard 86M", "url": "https://huggingface.co/meta-llama/Prompt-Guard-86M", "summary": "Meta's 86M parameter prompt injection guard model", "status": "processed", "reviewed": false},
-        {"id": "ai-10", "title": "NVIDIA API Keys", "url": "https://build.nvidia.com/settings/api-keys", "summary": "NVIDIA Build API key management portal", "status": "processed", "reviewed": false},
-        {"id": "ai-11", "title": "NVIDIA PersonaPlex", "url": "https://research.nvidia.com/labs/adlr/personaplex/", "summary": "NVIDIA persona research project", "status": "processed", "reviewed": false},
-        {"id": "ai-12", "title": "OpenInterpreter", "url": "https://github.com/OpenInterpreter/open-interpreter", "summary": "Natural language interface for code execution — lets LLMs run code locally", "status": "unprocessed", "reviewed": false},
-        {"id": "ai-13", "title": "OpenDevin", "url": "https://github.com/AI-App/OpenDevin.OpenDevin", "summary": "Open-source autonomous software engineering agent — replicating and enhancing Devin's capabilities", "status": "processed", "reviewed": false},
-        {"id": "ai-14", "title": "Qwen 3.5 — Alibaba", "url": "https://www.cnbc.com/2026/02/17/china-alibaba-qwen-ai-agent-latest-model.html", "summary": "Alibaba's Qwen3.5 open-weight model (397B params) — optimized for agentic tasks with multi-step reasoning", "status": "processed", "reviewed": false},
-        {"id": "ai-15", "title": "Alibaba AI Labs — Qwen Team", "url": "https://www.marktechpost.com/2026/02/24/alibaba-qwen-team-releases-qwen-3-5-medium-model-series-a-production-powerhouse-proving-that-smaller-ai-models-are-smarter/", "summary": "Qwen3.5 medium model series — smaller models with strong agentic performance via 4-stage post-training pipeline", "status": "processed", "reviewed": false}
+        {
+          "id": "ai-1",
+          "title": "Open WebUI",
+          "url": "https://github.com/open-webui/open-webui",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-2",
+          "title": "OpenAI Codex",
+          "url": "https://openai.com/codex/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-3",
+          "title": "OpenCode",
+          "url": "https://opencode.ai/download",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-4",
+          "title": "Kimi AI",
+          "url": "https://www.kimi.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-5",
+          "title": "Kimi Code",
+          "url": "https://www.kimi.com/code?from=kimi_homepage_sidebar",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-6",
+          "title": "Pinokio",
+          "url": "https://pinokio.co/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-7",
+          "title": "GPT4Free (Kyle's fork)",
+          "url": "https://github.com/KyleBuildsAI/gpt4free",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-8",
+          "title": "GPT4Free (original)",
+          "url": "https://github.com/xtekky/gpt4free?tab=readme-ov-file",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-9",
+          "title": "Prompt Guard 86M",
+          "url": "https://huggingface.co/meta-llama/Prompt-Guard-86M",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-10",
+          "title": "NVIDIA API Keys",
+          "url": "https://build.nvidia.com/settings/api-keys",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-11",
+          "title": "NVIDIA PersonaPlex",
+          "url": "https://research.nvidia.com/labs/adlr/personaplex/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-12",
+          "title": "OpenInterpreter",
+          "url": "https://github.com/OpenInterpreter/open-interpreter",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-13",
+          "title": "OpenDevin",
+          "url": "https://github.com/AI-App/OpenDevin.OpenDevin",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-14",
+          "title": "Qwen 3.5 \u2014 Alibaba",
+          "url": "https://www.cnbc.com/2026/02/17/china-alibaba-qwen-ai-agent-latest-model.html",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ai-15",
+          "title": "Alibaba AI Labs \u2014 Qwen Team",
+          "url": "https://www.marktechpost.com/2026/02/24/alibaba-qwen-team-releases-qwen-3-5-medium-model-series-a-production-powerhouse-proving-that-smaller-ai-models-are-smarter/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "web-dev",
       "name": "Web Development & Email",
-      "icon": "🌐",
+      "icon": "\ud83c\udf10",
       "links": [
-        {"id": "web-1", "title": "Vercel", "url": "https://vercel.com/", "summary": "Frontend deployment platform with edge functions", "status": "processed", "reviewed": false},
-        {"id": "web-2", "title": "React Email Templates", "url": "https://react.email/templates", "summary": "React-based email template library", "status": "processed", "reviewed": false},
-        {"id": "web-3", "title": "Resend", "url": "https://resend.com/", "summary": "Developer-first transactional email API", "status": "processed", "reviewed": false},
-        {"id": "web-4", "title": "Twilio", "url": "https://www.twilio.com/en-us", "summary": "Communication APIs for SMS, voice, and email", "status": "processed", "reviewed": false},
-        {"id": "web-5", "title": "AgentMail", "url": "https://www.agentmail.to/", "summary": "Email service designed for AI agents", "status": "processed", "reviewed": false},
-        {"id": "web-6", "title": "GitHub Codespaces", "url": "https://github.com/features/codespaces", "summary": "Cloud development environments from GitHub", "status": "processed", "reviewed": false},
-        {"id": "web-7", "title": "Substack", "url": "https://substack.com/", "summary": "Newsletter and publishing platform — own your content and subscriber list", "status": "processed", "reviewed": false}
+        {
+          "id": "web-1",
+          "title": "Vercel",
+          "url": "https://vercel.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-2",
+          "title": "React Email Templates",
+          "url": "https://react.email/templates",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-3",
+          "title": "Resend",
+          "url": "https://resend.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-4",
+          "title": "Twilio",
+          "url": "https://www.twilio.com/en-us",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-5",
+          "title": "AgentMail",
+          "url": "https://www.agentmail.to/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-6",
+          "title": "GitHub Codespaces",
+          "url": "https://github.com/features/codespaces",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "web-7",
+          "title": "Substack",
+          "url": "https://substack.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "media",
       "name": "Media Server & Entertainment",
-      "icon": "🎬",
+      "icon": "\ud83c\udfac",
       "links": [
-        {"id": "med-1", "title": "Tdarr", "url": "https://home.tdarr.io/", "summary": "Distributed media transcoding system", "status": "processed", "reviewed": false},
-        {"id": "med-2", "title": "TRaSH Guides - Radarr Naming", "url": "https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/#plex", "summary": "Recommended Plex naming scheme for Radarr", "status": "processed", "reviewed": false},
-        {"id": "med-3", "title": "MidiViz", "url": "https://midiviz.com/", "summary": "MIDI music visualization tool", "status": "processed", "reviewed": false},
-        {"id": "med-4", "title": "Chroma Awards", "url": "https://watch.chromaawards.com/", "summary": "Creative awards showcase", "status": "processed", "reviewed": false},
-        {"id": "med-5", "title": "Google Stitch", "url": "https://stitch.withgoogle.com/projects/16706921711463487870", "summary": "Google creative tool project", "status": "processed", "reviewed": false},
-        {"id": "med-6", "title": "Google Project Genie", "url": "https://labs.google/fx/projectgenie/tools/projectgenie/creation", "summary": "Google AI creative lab tool", "status": "processed", "reviewed": false}
+        {
+          "id": "med-1",
+          "title": "Tdarr",
+          "url": "https://home.tdarr.io/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "med-2",
+          "title": "TRaSH Guides - Radarr Naming",
+          "url": "https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/#plex",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "med-3",
+          "title": "MidiViz",
+          "url": "https://midiviz.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "med-4",
+          "title": "Chroma Awards",
+          "url": "https://watch.chromaawards.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "med-5",
+          "title": "Google Stitch",
+          "url": "https://stitch.withgoogle.com/projects/16706921711463487870",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "med-6",
+          "title": "Google Project Genie",
+          "url": "https://labs.google/fx/projectgenie/tools/projectgenie/creation",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "networking",
       "name": "Networking & Infrastructure",
-      "icon": "🔌",
+      "icon": "\ud83d\udd0c",
       "links": [
-        {"id": "net-1", "title": "Tailscale", "url": "https://tailscale.com/", "summary": "Zero-config mesh VPN for connecting devices", "status": "processed", "reviewed": false},
-        {"id": "net-2", "title": "Home Assistant Voice PE", "url": "https://www.home-assistant.io/voice-pe/", "summary": "Home Assistant voice preview edition for smart home control", "status": "processed", "reviewed": false},
-        {"id": "net-3", "title": "CachyOS", "url": "https://cachyos.org/", "summary": "Performance-optimized Arch Linux distribution", "status": "processed", "reviewed": false},
-        {"id": "net-4", "title": "Cloudflare Tunnels", "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/", "summary": "Secure tunneling for self-hosted services — expose OpenClaw to the internet without port forwarding", "status": "unprocessed", "reviewed": false},
-        {"id": "net-5", "title": "AWS VPS — Relay Server", "url": "https://aws.amazon.com/lightsail/", "summary": "Lightweight VPS option for running a relay server — evaluate for OpenClaw remote access", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "net-1",
+          "title": "Tailscale",
+          "url": "https://tailscale.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "net-2",
+          "title": "Home Assistant Voice PE",
+          "url": "https://www.home-assistant.io/voice-pe/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "net-3",
+          "title": "CachyOS",
+          "url": "https://cachyos.org/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "net-4",
+          "title": "Cloudflare Tunnels",
+          "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "net-5",
+          "title": "AWS VPS \u2014 Relay Server",
+          "url": "https://aws.amazon.com/lightsail/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "dev-tools",
       "name": "Developer Tools",
-      "icon": "🛠️",
+      "icon": "\ud83d\udee0\ufe0f",
       "links": [
-        {"id": "dev-1", "title": "tmux Wiki", "url": "https://github.com/tmux/tmux/wiki", "summary": "Terminal multiplexer documentation and guides", "status": "processed", "reviewed": false},
-        {"id": "dev-2", "title": "AutoMaker App", "url": "https://automaker.app/", "summary": "AI automation builder application", "status": "processed", "reviewed": false},
-        {"id": "dev-3", "title": "AutoMaker GitHub", "url": "https://github.com/AutoMaker-Org/automaker", "summary": "AutoMaker source code repository", "status": "processed", "reviewed": false},
-        {"id": "dev-4", "title": "Agentic GitHub Codespaces", "url": "https://github.com/features/codespaces", "summary": "Using GitHub Codespaces as agentic development environments — cloud-based AI-assisted coding", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "dev-1",
+          "title": "tmux Wiki",
+          "url": "https://github.com/tmux/tmux/wiki",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "dev-2",
+          "title": "AutoMaker App",
+          "url": "https://automaker.app/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "dev-3",
+          "title": "AutoMaker GitHub",
+          "url": "https://github.com/AutoMaker-Org/automaker",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "dev-4",
+          "title": "Agentic GitHub Codespaces",
+          "url": "https://github.com/features/codespaces",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "reading",
       "name": "Reading & Reference",
-      "icon": "📚",
+      "icon": "\ud83d\udcda",
       "links": [
-        {"id": "read-1", "title": "Armin Ronacher - Pi Blog Post", "url": "https://lucumr.pocoo.org/2026/1/31/pi/", "summary": "Blog post about Pi by Armin Ronacher (Flask creator)", "status": "processed", "reviewed": false},
-        {"id": "read-2", "title": "MoltBook", "url": "https://www.moltbook.com/", "summary": "Digital reading platform", "status": "processed", "reviewed": false},
-        {"id": "read-3", "title": "All That We See or Seem", "url": "https://www.amazon.com/All-That-See-Seem-Julia-ebook/dp/B0DV6766HN", "summary": "Book by Julia, available on Amazon Kindle", "status": "processed", "reviewed": false}
+        {
+          "id": "read-1",
+          "title": "Armin Ronacher - Pi Blog Post",
+          "url": "https://lucumr.pocoo.org/2026/1/31/pi/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "read-2",
+          "title": "MoltBook",
+          "url": "https://www.moltbook.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "read-3",
+          "title": "All That We See or Seem",
+          "url": "https://www.amazon.com/All-That-See-Seem-Julia-ebook/dp/B0DV6766HN",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "youtube",
       "name": "YouTube / Video",
-      "icon": "📺",
+      "icon": "\ud83d\udcfa",
       "links": [
-        {"id": "yt-1", "title": "How to make ClawdBot 10x better (5 easy steps)", "url": "https://www.youtube.com/watch?v=UTCi_q6iuCM", "summary": "ClawdBot optimization tips and tricks", "status": "processed", "reviewed": false},
-        {"id": "yt-2", "title": "The LLM Revolution Is Over. The Physical AI Revolution Is Coming Fast", "url": "https://www.youtube.com/watch?v=MWMe7yjPYpE", "summary": "AI trend analysis — shift toward physical robotics and embodied AI", "status": "processed", "reviewed": false},
-        {"id": "yt-3", "title": "not good for OPENCLAW", "url": "https://www.youtube.com/watch?v=ceEUO_i7aW4", "summary": "Content noted as not applicable to OpenClaw", "status": "processed", "reviewed": false},
-        {"id": "yt-4", "title": "MQ-28, Wedgetail, Super Hornet: Drone Intercept Behind-the-Scenes", "url": "https://www.youtube.com/watch?v=BP3Zpox8m5k", "summary": "Behind-the-scenes footage of advanced drone interception systems and military aircraft operations", "status": "processed", "reviewed": false},
-        {"id": "yt-5", "title": "Multitasking with the Codex app", "url": "https://www.youtube.com/watch?v=9ohXlkbXiM4", "summary": "Demonstration of productivity and workflow management using the Codex app", "status": "processed", "reviewed": false},
-        {"id": "yt-6", "title": "John Carmack Was Right. The Internet Was Wrong.", "url": "https://www.youtube.com/watch?v=QbtScohcdwI", "summary": "Analysis of John Carmack's perspectives on technology and the internet's directions", "status": "processed", "reviewed": false}
+        {
+          "id": "yt-1",
+          "title": "How to make ClawdBot 10x better (5 easy steps)",
+          "url": "https://www.youtube.com/watch?v=UTCi_q6iuCM",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "yt-2",
+          "title": "The LLM Revolution Is Over. The Physical AI Revolution Is Coming Fast",
+          "url": "https://www.youtube.com/watch?v=MWMe7yjPYpE",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "yt-3",
+          "title": "not good for OPENCLAW",
+          "url": "https://www.youtube.com/watch?v=ceEUO_i7aW4",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "yt-4",
+          "title": "MQ-28, Wedgetail, Super Hornet: Drone Intercept Behind-the-Scenes",
+          "url": "https://www.youtube.com/watch?v=BP3Zpox8m5k",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "yt-5",
+          "title": "Multitasking with the Codex app",
+          "url": "https://www.youtube.com/watch?v=9ohXlkbXiM4",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "yt-6",
+          "title": "John Carmack Was Right. The Internet Was Wrong.",
+          "url": "https://www.youtube.com/watch?v=QbtScohcdwI",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "creative",
       "name": "Creative Projects",
-      "icon": "🎨",
+      "icon": "\ud83c\udfa8",
       "links": [
-        {"id": "cr-1", "title": "Isometric NYC", "url": "https://gigazine.net/gsc_news/en/20260123-isometric-nyc/", "summary": "Giant isometric pixel art map of NYC — created using AI generative models and coding agents to push creative limits", "status": "processed", "reviewed": false},
-        {"id": "cr-2", "title": "AI Nature Videos — National Geographic Style", "url": "https://openai.com/sora/", "summary": "Project idea: Use AI to generate beautiful nature scene videos with minimal animation, like living still images with ambient nature sounds", "status": "unprocessed", "reviewed": false},
-        {"id": "cr-3", "title": "3D & Shaders Wallpapers", "url": "https://www.shadertoy.com/", "summary": "Project idea: Create animated wallpapers using 3D rendering and shader programming — explore Shadertoy for inspiration", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "cr-1",
+          "title": "Isometric NYC",
+          "url": "https://gigazine.net/gsc_news/en/20260123-isometric-nyc/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "cr-2",
+          "title": "AI Nature Videos \u2014 National Geographic Style",
+          "url": "https://openai.com/sora/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "cr-3",
+          "title": "3D & Shaders Wallpapers",
+          "url": "https://www.shadertoy.com/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "career-finance",
       "name": "Career & Finance",
-      "icon": "💼",
+      "icon": "\ud83d\udcbc",
       "links": [
-        {"id": "cf-1", "title": "Northrop Grumman — Software Jobs", "url": "https://jobs.northropgrumman.com/careers?query=software+engineer", "summary": "Software engineering positions at Northrop Grumman — defense/aerospace, LA area, security clearance roles", "status": "processed", "reviewed": false},
-        {"id": "cf-2", "title": "Index Funds — Getting Started", "url": "https://www.investopedia.com/best-index-funds-4775892", "summary": "Research index fund investing — low-cost, diversified, passive wealth building strategy", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "cf-1",
+          "title": "Northrop Grumman \u2014 Software Jobs",
+          "url": "https://jobs.northropgrumman.com/careers?query=software+engineer",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "cf-2",
+          "title": "Index Funds \u2014 Getting Started",
+          "url": "https://www.investopedia.com/best-index-funds-4775892",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     },
     {
       "id": "learning",
       "name": "Learning & Concepts",
-      "icon": "🧠",
+      "icon": "\ud83e\udde0",
       "links": [
-        {"id": "ln-1", "title": "Shell Script Interfaces", "url": "https://www.gnu.org/software/bash/manual/bash.html", "summary": "Building interactive shell script interfaces — Bash scripting reference and patterns", "status": "unprocessed", "reviewed": false},
-        {"id": "ln-2", "title": "YAML, Bash, & Schema", "url": "https://yaml.org/spec/1.2.2/", "summary": "Core config/scripting formats to master — YAML spec, Bash scripting, and JSON Schema validation", "status": "unprocessed", "reviewed": false},
-        {"id": "ln-3", "title": "OAuth vs API Keys", "url": "https://oauth.net/2/", "summary": "Understanding OAuth 2.0 flows vs simple API key authentication — when to use each approach", "status": "unprocessed", "reviewed": false},
-        {"id": "ln-4", "title": "Complete Full Agentic Use", "url": "https://docs.openclaw.ai/", "summary": "Goal: Build a fully agentic workflow — agents managing agents, end-to-end task automation", "status": "unprocessed", "reviewed": false}
+        {
+          "id": "ln-1",
+          "title": "Shell Script Interfaces",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ln-2",
+          "title": "YAML, Bash, & Schema",
+          "url": "https://yaml.org/spec/1.2.2/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ln-3",
+          "title": "OAuth vs API Keys",
+          "url": "https://oauth.net/2/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        },
+        {
+          "id": "ln-4",
+          "title": "Complete Full Agentic Use",
+          "url": "https://docs.openclaw.ai/",
+          "summary": null,
+          "status": "unprocessed",
+          "reviewed": false
+        }
       ]
     }
   ]
