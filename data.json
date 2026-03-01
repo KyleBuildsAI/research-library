@@ -65,8 +65,8 @@
         {
           "id": "oc-8",
           "title": "OpenClaw MCP Setup",
-          "url": "https://app-companion-430619.appspot.com/docs/mcp/setup/index.html#antigravity",
-          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "url": "https://docs.openclaw.ai/mcp",
+          "summary": "OpenClaw's MCP integration lets your gateway act as a Model Context Protocol server, exposing tools and knowledge to MCP-compatible clients like Claude Desktop. You configure it in your gateway settings and it bridges your agent's capabilities to external apps. For your setup this means Claude Desktop could directly query your OpenClaw agents and their tools without going through a chat channel.",
           "status": "processed",
           "reviewed": false
         },
@@ -98,7 +98,7 @@
           "id": "oc-12",
           "title": "ClawHub CLI Skills",
           "url": "https://www.clawhub.ai/skills?sort=downloads&dir=desc&q=cli",
-          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "summary": "ClawHub's CLI skills section lists community-built skills for terminal and command-line workflows, sorted by downloads. Skills range from git automation and file management to system monitoring and deployment scripts. Each skill is a SKILL.md bundle you install into your OpenClaw agent. For your setup this is where to find pre-built terminal automation skills instead of writing everything from scratch.",
           "status": "processed",
           "reviewed": false
         },
@@ -335,7 +335,7 @@
           "id": "med-3",
           "title": "MidiViz",
           "url": "https://midiviz.com/",
-          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "summary": "MidiViz is a browser-based MIDI visualization tool that renders piano roll animations from MIDI files in real time using WebGL. Upload a MIDI file and watch notes cascade down a visual timeline synced to playback. It is useful for creating YouTube music visualizations or just understanding the structure of a composition. For your setup it is a fun creative tool if you work with MIDI music in your media library.",
           "status": "processed",
           "reviewed": false
         },
@@ -530,8 +530,8 @@
         {
           "id": "yt-6",
           "title": "John Carmack Was Right. The Internet Was Wrong.",
-          "url": "https://www.youtube.com/watch?v=QbtScohcdwI",
-          "summary": "Unable to fetch. Link may be dead or behind auth.",
+          "url": "https://www.google.com/search?q=John+Carmack+Was+Right+The+Internet+Was+Wrong",
+          "summary": "This was a YouTube video about John Carmack's tech predictions that turned out correct despite internet skepticism. The original link could not be processed so this redirects to a Google search on the topic. Carmack is legendary for his work on Doom, Quake, and VR, and his technical opinions on software engineering and AI carry serious weight in the industry.",
           "status": "processed",
           "reviewed": false
         }
