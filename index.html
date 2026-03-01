@@ -361,6 +361,7 @@
     border-radius: var(--radius);
     transition: var(--transition);
     position: relative;
+    min-height: 152px;
   }
 
   .link-card:hover {
@@ -374,24 +375,97 @@
   .link-card.unprocessed { border-color: rgba(250, 93, 25, 0.3); }
   .link-card.unprocessed:hover { border-color: var(--accent); }
 
-  /* ─── Note tooltip ─── */
-  .note-indicator {
+  /* ─── Card icon row (top-right) ─── */
+  .card-icons {
     position: absolute;
     top: 12px; right: 12px;
-    color: var(--accent);
-    background: var(--accent-glow);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .card-icon-btn {
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     cursor: default;
-    z-index: 2;
     transition: var(--transition);
+    position: relative;
+  }
+
+  /* ─── TLDR indicator ─── */
+  .tldr-indicator {
+    color: var(--info);
+    background: rgba(59, 130, 246, 0.12);
+  }
+
+  .tldr-indicator:hover {
+    background: rgba(59, 130, 246, 0.2);
+  }
+
+  .tldr-indicator.no-summary {
+    color: var(--text-muted);
+    background: rgba(113, 113, 122, 0.1);
+  }
+
+  .tldr-tooltip {
+    position: absolute;
+    bottom: 100%; right: 0;
+    margin-bottom: 8px;
+    width: 280px;
+    padding: 12px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: normal;
+    word-break: break-word;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: var(--transition);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .tldr-tooltip .tldr-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--info);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tldr-indicator:hover .tldr-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* ─── Note indicator ─── */
+  .note-indicator {
+    color: var(--accent);
+    background: var(--accent-glow);
+    display: none;
   }
 
   .link-card.has-note .note-indicator { display: flex; }
+
+  .note-indicator:hover {
+    background: rgba(250, 93, 25, 0.25);
+  }
 
   .note-tooltip {
     position: absolute;
@@ -414,6 +488,7 @@
     transform: translateY(4px);
     transition: var(--transition);
     z-index: 10;
+    pointer-events: none;
   }
 
   .note-indicator:hover .note-tooltip {
@@ -462,7 +537,12 @@
   .cb-wrap input:checked + .cb svg { opacity: 1; transform: scale(1); }
 
   /* ─── Card body ─── */
-  .card-body { flex: 1; min-width: 0; }
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
 
   .card-title {
     font-size: 14px;
@@ -472,6 +552,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    padding-right: 60px;
   }
 
   .card-title a {
@@ -491,6 +572,7 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    flex: 1;
   }
 
   .card-meta {
@@ -498,6 +580,7 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    margin-top: auto;
   }
 
   .card-domain {
@@ -671,9 +754,12 @@
     .search-wrap { max-width: 100%; order: 3; }
     .search-shortcut { display: none; }
     .global-progress { max-width: 100%; width: 100%; margin: 0; order: 2; }
-    .filters { overflow-x: auto; padding-bottom: 8px; white-space: nowrap; margin-top: 24px; }
+    .filters { overflow-x: auto; padding: 0 16px 8px; white-space: nowrap; margin-top: 24px; }
+    .main { padding: 0 16px 48px; }
     .link-grid { grid-template-columns: 1fr; }
+    .link-card { padding: 16px; min-height: 148px; }
     .toast-container { right: 16px; bottom: 16px; left: 16px; align-items: center; }
+    .tldr-tooltip, .note-tooltip { width: 220px; }
   }
 </style>
 </head>
@@ -894,11 +980,22 @@ function cardHTML(link) {
     hasNote ? 'has-note' : ''
   ].filter(Boolean).join(' ');
 
+  const tldrCls = link.summary ? 'tldr-indicator' : 'tldr-indicator no-summary';
+  const tldrContent = link.summary
+    ? `<div class="tldr-tooltip"><div class="tldr-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> TL;DR</div>${esc(link.summary)}</div>`
+    : `<div class="tldr-tooltip"><div class="tldr-label" style="color:var(--text-muted)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> TL;DR</div>Awaiting research...</div>`;
+
   return `
     <div class="${cls}" data-id="${link.id}" data-status="${link.status}">
-      <div class="note-indicator" id="ni-${link.id}" title="Has note">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-        <div class="note-tooltip">${hasNote ? esc(note) : ''}</div>
+      <div class="card-icons">
+        <div class="card-icon-btn ${tldrCls}" title="TL;DR">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          ${tldrContent}
+        </div>
+        <div class="card-icon-btn note-indicator" id="ni-${link.id}" title="Note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+          <div class="note-tooltip">${hasNote ? esc(note) : ''}</div>
+        </div>
       </div>
       <label class="cb-wrap">
         <input type="checkbox" data-id="${link.id}" ${rev ? 'checked' : ''}>
