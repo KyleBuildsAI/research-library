@@ -339,7 +339,7 @@
           "id": "web-7",
           "title": "Substack",
           "url": "https://substack.com/",
-          "summary": "Substack is a publishing platform for newsletters, podcasts, and notes that lets creators monetize through paid subscriptions. It handles delivery, payments, and discovery at zero upfront cost, taking 10% of revenue. Built-in social features and recommendations help audience growth. The editor is clean but limited. For your setup it is the lowest-friction way to start an AI development or homelab newsletter around your kylecoleman.ai brand.",
+          "summary": "Substack is a publishing platform for newsletters, podcasts, and notes that lets creators monetize through paid subscriptions. It handles delivery, payments, and discovery at zero upfront cost, taking 10% of revenue. Built-in social features and recommendations help audience growth. The editor is clean but limited. For your setup it is the lowest-friction way to start an AI development or homelab newsletter.",
           "status": "processed",
           "reviewed": false,
           "description": "Newsletter publishing platform with paid subscriptions"
